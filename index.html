@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectSmart India</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --saffron: #FF9933;
+            --saffron-light: #FFF3E6;
+            --saffron-dark: #E6891F;
+            --green: #138808;
+            --green-light: #E8F5E9;
+            --green-dark: #0D6B06;
+            --navy: #000080;
+            --navy-light: #E8E8FF;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-400: #9CA3AF;
+            --gray-600: #4B5563;
+            --gray-800: #1F2937;
+            --chakra: #000080;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 128, 0.3);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 24px 10px;
+        }
+
+        .ashoka-wheel {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-name span {
+            color: var(--saffron);
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
+
+        .tricolor-bar {
+            height: 4px;
+            background: linear-gradient(to right, var(--saffron) 33.3%, white 33.3%, white 66.6%, var(--green) 66.6%);
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            background: var(--navy);
+            padding: 0 16px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 10px 18px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .tab-btn.active {
+            color: var(--saffron);
+            border-bottom-color: var(--saffron);
+        }
+
+        /* PANELS */
+        .panel {
+            display: none;
+            padding: 20px 16px 40px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .panel-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .panel-subtitle {
+            color: var(--gray-600);
+            font-size: 0.88rem;
+            margin-bottom: 24px;
+        }
+
+        /* ELECTION TYPE SELECTOR */
+        .election-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .etab {
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 24px;
+            padding: 7px 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--gray-600);
+        }
+
+        .etab:hover {
+            border-color: var(--saffron);
+            color: var(--saffron-dark);
+        }
+
+        .etab.active {
+            background: var(--saffron);
+            border-color: var(--saffron);
+            color: white;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--saffron), var(--green));
+            border-radius: 2px;
+        }
+
+        .tl-node {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -22px;
+            top: 14px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--saffron);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--saffron);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .tl-header {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .tl-header:hover {
+            border-color: var(--saffron);
+            box-shadow: 0 2px 8px rgba(255, 153, 51, 0.15);
+        }
+
+        .tl-header.open {
+            border-color: var(--saffron);
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            background: var(--saffron-light);
+        }
+
+        .tl-step-num {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--saffron);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .tl-step-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--navy);
+        }
+
+        .tl-arrow {
+            font-size: 1rem;
+            color: var(--gray-400);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .tl-header.open .tl-arrow {
+            transform: rotate(180deg);
+            color: var(--saffron);
+        }
+
+        .tl-body {
+            display: none;
+            background: white;
+            border: 1px solid var(--saffron);
+            border-top: none;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            padding: 16px;
+        }
+
+        .tl-body.open {
+            display: block;
+        }
+
+        .tl-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        @media(max-width: 520px) {
+            .tl-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tl-detail-item {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .tl-detail-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--gray-400);
+            margin-bottom: 4px;
+        }
+
+        .tl-detail-val {
+            font-size: 0.85rem;
+            color: var(--gray-800);
+            line-height: 1.5;
+        }
+
+        .tl-desc {
+            font-size: 0.88rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .tl-example {
+            background: var(--navy-light);
+            border-left: 3px solid var(--navy);
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            color: var(--navy);
+        }
+
+        .tl-example strong {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 3px;
+            opacity: 0.7;
+        }
+
+        /* VOTER GUIDE */
+        .guide-selector {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .guide-selector label {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--gray-600);
+            white-space: nowrap;
+        }
+
+        .guide-selector select {
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            color: var(--navy);
+            background: white;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .guide-selector select:focus {
+            border-color: var(--saffron);
+        }
+
+        .stepper-progress {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        .step-pip {
+            height: 4px;
+            flex: 1;
+            border-radius: 4px;
+            background: var(--gray-200);
+            transition: background 0.3s;
+        }
+
+        .step-pip.done {
+            background: var(--green);
+        }
+
+        .step-pip.active {
+            background: var(--saffron);
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px 24px;
+            border: 1px solid var(--gray-200);
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--saffron-light);
+            color: var(--saffron-dark);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            width: fit-content;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .step-text {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .key-fact {
+            background: var(--green-light);
+            border: 1px solid #A5D6A7;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+
+        .key-fact-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--green-dark);
+            margin-bottom: 5px;
+        }
+
+        .key-fact-text {
+            font-size: 0.85rem;
+            color: #1B5E20;
+            line-height: 1.5;
+        }
+
+        .eci-rule {
+            font-size: 0.78rem;
+            color: var(--gray-400);
+            font-style: italic;
+            margin-top: 6px;
+        }
+
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--saffron-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--navy);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--navy);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .step-counter {
+            font-size: 0.82rem;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+
+        /* CHATBOT */
+        .chat-setup {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .chat-setup label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            white-space: nowrap;
+        }
+
+        .chat-setup input {
+            flex: 1;
+            min-width: 180px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-setup input:focus {
+            border-color: var(--saffron);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            border-radius: 7px;
+        }
+
+        .chat-window {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            height: 380px;
+            overflow-y: auto;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth;
+        }
+
+        .msg {
+            display: flex;
+            gap: 10px;
+            max-width: 88%;
+            animation: fadeUp 0.25s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .msg.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .msg-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        .msg.bot .msg-avatar {
+            background: var(--navy);
+            color: var(--saffron);
+        }
+
+        .msg.user .msg-avatar {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .msg-bubble {
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .msg.bot .msg-bubble {
+            background: var(--gray-100);
+            color: var(--gray-800);
+            border-top-left-radius: 4px;
+        }
+
+        .msg.user .msg-bubble {
+            background: var(--navy);
+            color: white;
+            border-top-right-radius: 4px;
+        }
+
+        .typing-indicator {
+            display: none;
+            gap: 5px;
+            align-items: center;
+            padding: 10px 14px;
+            background: var(--gray-100);
+            border-radius: 14px;
+            border-top-left-radius: 4px;
+            width: fit-content;
+        }
+
+        .typing-indicator.visible {
+            display: flex;
+        }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gray-400);
+            animation: bounce 1.2s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .chat-input-area {
+            border-top: 1px solid var(--gray-200);
+            padding: 14px 16px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            max-height: 100px;
+            transition: border-color 0.2s;
+            line-height: 1.4;
+        }
+
+        .chat-input:focus {
+            border-color: var(--saffron);
+        }
+
+        .send-btn {
+            background: var(--saffron);
+            border: none;
+            border-radius: 10px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background: var(--saffron-dark);
+        }
+
+        .send-btn:disabled {
+            background: var(--gray-200);
+            cursor: not-allowed;
+        }
+
+        .send-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .chat-disclaimer {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--gray-400);
+            padding: 10px;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .api-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .api-status.connected {
+            background: var(--green-light);
+            color: var(--green-dark);
+        }
+
+        .api-status.disconnected {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .api-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* SUGGESTED QUESTIONS */
+        .suggested-qs {
+            padding: 10px 16px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .sq-chip {
+            background: var(--saffron-light);
+            border: 1px solid #FFCC88;
+            color: var(--saffron-dark);
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .sq-chip:hover {
+            background: var(--saffron);
+            color: white;
+            border-color: var(--saffron);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 600px) {
+            .panel {
+                padding: 16px 12px 40px;
+            }
+
+            .step-card {
+                padding: 20px 16px;
+            }
+
+            .tl-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-name {
+                font-size: 1.1rem;
+            }
+
+            .tab-btn {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-top">
+            <svg class="ashoka-wheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#4169e1" stroke-width="4" />
+                <circle cx="50" cy="50" r="8" fill="#4169e1" />
+                <circle cx="50" cy="50" r="3" fill="white" />
+                <g stroke="#4169e1" stroke-width="2">
+                    <line x1="50" y1="5" x2="50" y2="20" />
+                    <line x1="50" y1="80" x2="50" y2="95" />
+                    <line x1="5" y1="50" x2="20" y2="50" />
+                    <line x1="80" y1="50" x2="95" y2="50" />
+                    <line x1="18" y1="18" x2="28" y2="28" />
+                    <line x1="72" y1="72" x2="82" y2="82" />
+                    <line x1="82" y1="18" x2="72" y2="28" />
+                    <line x1="28" y1="72" x2="18" y2="82" />
+                    <line x1="32" y1="8" x2="36" y2="22" />
+                    <line x1="64" y1="78" x2="68" y2="92" />
+                    <line x1="8" y1="32" x2="22" y2="36" />
+                    <line x1="78" y1="64" x2="92" y2="68" />
+                    <line x1="68" y1="8" x2="64" y2="22" />
+                    <line x1="36" y1="78" x2="32" y2="92" />
+                    <line x1="8" y1="68" x2="22" y2="64" />
+                    <line x1="78" y1="36" x2="92" y2="32" />
+                    <line x1="12" y1="50" x2="88" y2="50" stroke-width="0.5" />
+                    <line x1="50" y1="12" x2="50" y2="88" stroke-width="0.5" />
+                </g>
+            </svg>
+            <div>
+                <div class="brand-name">Elect<span>Smart</span> India</div>
+                <div class="brand-tagline">Your Election Education Companion</div>
+            </div>
+        </div>
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="switchTab('timeline')">🗓 Timeline</button>
+            <button class="tab-btn" onclick="switchTab('guide')">📋 Voter Guide</button>
+            <button class="tab-btn" onclick="switchTab('chat')">💬 FAQ Chat</button>
+        </nav>
+        <div class="tricolor-bar"></div>
+    </header>
+
+    <!-- TIMELINE PANEL -->
+    <div id="panel-timeline" class="panel active">
+        <h1 class="panel-title">Election Process Timeline</h1>
+        <p class="panel-subtitle">Click any phase to learn what happens, who's responsible, and key rules.</p>
+
+        <div class="election-tabs">
+            <button class="etab active" onclick="switchElectionType('lok')">🏛 Parliamentary (Lok Sabha)</button>
+            <button class="etab" onclick="switchElectionType('vidhan')">🏢 Legislative Assembly</button>
+            <button class="etab" onclick="switchElectionType('local')">🏘 Local Body</button>
+        </div>
+
+        <div id="timeline-container" class="timeline"></div>
+    </div>
+
+    <!-- VOTER GUIDE PANEL -->
+    <div id="panel-guide" class="panel">
+        <h1 class="panel-title">Step-by-Step Voter Guide</h1>
+        <p class="panel-subtitle">Everything you need to know — from checking eligibility to casting your vote.</p>
+
+        <div class="guide-selector">
+            <label>Election type:</label>
+            <select id="guide-election-type" onchange="renderStep()">
+                <option value="lok">Parliamentary (Lok Sabha)</option>
+                <option value="vidhan">Legislative Assembly (Vidhan Sabha)</option>
+                <option value="local">Local Body (Panchayat / Municipality)</option>
+            </select>
+        </div>
+
+        <div class="stepper-progress" id="step-pips"></div>
+
+        <div id="step-card" class="step-card"></div>
+
+        <div class="step-nav">
+            <button class="btn btn-outline" id="btn-back" onclick="changeStep(-1)">← Back</button>
+            <span class="step-counter" id="step-counter"></span>
+            <button class="btn btn-primary" id="btn-next" onclick="changeStep(1)">Next →</button>
+        </div>
+    </div>
+
+    <!-- CHAT PANEL -->
+    <div id="panel-chat" class="panel">
+        <h1 class="panel-title">FAQ Chatbot</h1>
+        <p class="panel-subtitle">Ask anything about Indian elections. I'm neutral, non-partisan, and here to help.</p>
+
+        <div class="chat-setup">
+            <label>🔑 Gemini API Key:</label>
+            <input type="password" id="api-key-input" placeholder="Paste your Gemini API key here..." />
+            <button class="btn btn-primary btn-sm" onclick="setApiKey()">Connect</button>
+            <span class="api-status disconnected" id="api-status">
+                <span class="api-dot"></span> Not connected
+            </span>
+        </div>
+
+        <div class="chat-window">
+            <div class="chat-messages" id="chat-messages">
+                <div class="msg bot">
+                    <div class="msg-avatar">E</div>
+                    <div class="msg-bubble">Namaste! 🙏 I'm your ElectSmart assistant. I can explain the Indian election
+                        process — Lok Sabha, Vidhan Sabha, and local body elections. Connect your Gemini API key above,
+                        then ask me anything!</div>
+                </div>
+            </div>
+
+            <div class="suggested-qs" id="suggested-qs">
+                <button class="sq-chip" onclick="askSuggested(this)">What is the Model Code of Conduct?</button>
+                <button class="sq-chip" onclick="askSuggested(this)">How does EVM voting work?</button>
+                <button class="sq-chip" onclick="askSuggested(this)">How do I register to vote?</button>
+                <button class="sq-chip" onclick="askSuggested(this)">What is VVPAT?</button>
+            </div>
+
+            <div class="chat-input-area">
+                <textarea class="chat-input" id="chat-input" rows="1" placeholder="Ask about Indian elections..."
+                    onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+                <button class="send-btn" id="send-btn" onclick="sendMessage()" title="Send">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="chat-disclaimer">ElectSmart is for education only. Always verify with official ECI sources at
+                eci.gov.in</div>
+        </div>
+    </div>
+
+    <script>
+        // ===================== DATA =====================
+
+        const timelineData = {
+            lok: [
+                {
+                    name: "Delimitation",
+                    responsible: "Delimitation Commission (Parliament Act)",
+                    rules: "Article 82 & 170, Constitution of India",
+                    duration: "Several months (done before election cycle)",
+                    desc: "Constituencies are redrawn based on the latest Census. Seats for SCs and STs are reserved. Lok Sabha has 543 total seats.",
+                    example: "Last delimitation in 2008 based on 2001 Census. Next due after 2026 Census. Constituencies like Chandni Chowk, Delhi were redrawn significantly."
+                },
+                {
+                    name: "ECI Announcement + MCC",
+                    responsible: "Election Commission of India (ECI)",
+                    rules: "Model Code of Conduct (MCC) — voluntary, enforced by ECI",
+                    duration: "6–8 weeks before polling",
+                    desc: "ECI announces election dates via press conference. Immediately, the Model Code of Conduct comes into force — banning misuse of government resources, hate speech, and paid news.",
+                    example: "2024 Lok Sabha: ECI announced on March 16, 2024. MCC came into immediate effect. Over ₹3,500 crore in cash, liquor, and freebies seized during campaign monitoring."
+                },
+                {
+                    name: "Issue of Notification",
+                    responsible: "Election Commission of India (ECI)",
+                    rules: "Section 30, Representation of People Act (RPA) 1951",
+                    duration: "A few days after announcement",
+                    desc: "ECI issues formal legal notification for each constituency, specifying nomination dates, polling dates, and counting date. This triggers the official election process.",
+                    example: "2024: Over 10,000 notifications issued across 543 parliamentary constituencies in 7 phases."
+                },
+                {
+                    name: "Nomination Filing",
+                    responsible: "Returning Officer (RO) of each constituency",
+                    rules: "Form 2A, RPA 1951; Article 84, Constitution",
+                    duration: "1 week",
+                    desc: "Eligible candidates file nomination forms. Requirements: Indian citizen, age 25+, enrolled voter. Must submit affidavit of assets, criminal records, and a security deposit of ₹25,000 (₹12,500 for SC/ST).",
+                    example: "2024 Lok Sabha: Over 8,360 candidates filed nominations for 543 seats. Average 15.4 contestants per constituency."
+                },
+                {
+                    name: "Scrutiny & Withdrawal",
+                    responsible: "Returning Officer (RO)",
+                    rules: "RPA 1951, Sections 33–37",
+                    duration: "2–3 days",
+                    desc: "RO checks all nominations for legal compliance. Invalid nominations are rejected. Valid candidates can withdraw within 2 days of scrutiny. Final candidate list is published.",
+                    example: "2024: Over 2,400 independent candidates participated after scrutiny across 543 seats."
+                },
+                {
+                    name: "Oath or Affirmation",
+                    responsible: "Returning Officer / Magistrate",
+                    rules: "Article 84 & Third Schedule, Constitution; Section 33A, RPA 1951",
+                    duration: "Before scrutiny deadline",
+                    desc: "Every candidate must personally take an oath of allegiance to the Constitution, sovereignty, and integrity of India. Filed via Form 26. Failure to submit leads to disqualification.",
+                    example: "2024: Over 8,000 candidates submitted valid oaths verified against electoral roll data."
+                },
+                {
+                    name: "Symbol Allocation",
+                    responsible: "Returning Officer (RO)",
+                    rules: "Election Symbols (Reservation & Allotment) Order, 1968",
+                    duration: "After final candidate list",
+                    desc: "National and state party candidates get their reserved party symbols. Independent and unrecognized party candidates choose from a pool of free symbols. Symbols appear on EVMs.",
+                    example: "BJP uses Lotus, INC uses Hand. Independents in 2024 chose symbols like Pressure Cooker, Table Fan from ECI's free symbols list."
+                },
+                {
+                    name: "Campaign Period",
+                    responsible: "Candidates, parties; monitored by ECI Observers",
+                    rules: "MCC enforced; Section 126, RPA 1951",
+                    duration: "2–3 weeks (ends 48hrs before polling)",
+                    desc: "Parties and candidates campaign via rallies, ads, and social media. MCC strictly regulates hate speech, religious appeals, caste-based propaganda, and use of government machinery. cVIGIL app lets citizens report violations.",
+                    example: "2024: cVIGIL app received 5,300+ complaints. Over ₹3,500 crore in illicit material seized. Campaign silence period of 48 hours enforced before each phase."
+                },
+                {
+                    name: "Silence Period (48hrs)",
+                    responsible: "ECI, local police, and district authorities",
+                    rules: "Section 126, RPA 1951",
+                    duration: "48 hours before polling",
+                    desc: "Absolute ban on all campaigning — no rallies, ads, media interviews, or public speeches. Voters can reflect without influence. Exit poll results also cannot be published during this period.",
+                    example: "In 2024's 7-phase elections, the silence period was enforced separately before each phase across different constituencies."
+                },
+                {
+                    name: "Polling Days",
+                    responsible: "ECI, Presiding Officers, security forces",
+                    rules: "RPA 1951; ECI Polling Station Guidelines",
+                    duration: "4–5 weeks (phased across India)",
+                    desc: "Voters cast votes at designated polling stations using EVMs. Voter identity verified with EPIC card or 12 alternative IDs. Indelible ink applied to left forefinger. VVPAT confirms vote. Polling runs 7AM–6PM.",
+                    example: "2024 Lok Sabha: 7 phases (April 19 – June 1). 10.5 lakh+ polling stations. 96 crore+ eligible voters. 67.4% voter turnout. 15 million personnel deployed."
+                },
+                {
+                    name: "Vote Counting",
+                    responsible: "Returning Officers, ECI Observers",
+                    rules: "RPA 1951; ECI Counting Guidelines",
+                    duration: "1 day",
+                    desc: "EVM results tallied under strict security. Party representatives and candidates present. Random VVPAT slip verification done for 5 booths per Assembly segment. Results declared constituency-by-constituency.",
+                    example: "2024: All 543 Lok Sabha results declared on June 4, 2024 within 24 hours. ECI Result Dashboard provided real-time updates."
+                },
+                {
+                    name: "Result Declaration",
+                    responsible: "Returning Officer declares winner; ECI notifies",
+                    rules: "RPA 1951, Section 67",
+                    duration: "Same day as counting",
+                    desc: "Candidate with highest votes in each constituency wins (First-Past-the-Post system). RO signs and issues the winning certificate. ECI compiles national results and notifies President.",
+                    example: "2024: NDA secured majority. Results from all 543 constituencies compiled by ECI and transmitted to Rashtrapati Bhavan."
+                },
+                {
+                    name: "House Constitution",
+                    responsible: "President of India, ECI",
+                    rules: "Article 83, 85, Constitution of India",
+                    duration: "Within 6 weeks of results",
+                    desc: "ECI issues formal notification constituting the new Lok Sabha. President summons newly elected MPs. Speaker is elected. New government is sworn in. 17th Lok Sabha dissolved; 18th Lok Sabha constituted.",
+                    example: "2024: 18th Lok Sabha constituted. Narendra Modi sworn in as PM on June 9, 2024. Om Birla elected as Speaker."
+                }
+            ],
+            vidhan: [
+                {
+                    name: "Delimitation",
+                    responsible: "Delimitation Commission",
+                    rules: "Article 170, Constitution of India",
+                    duration: "Pre-election (after Census)",
+                    desc: "State Assembly constituencies are redrawn. Each state's total seats are fixed. Reservations for SCs and STs are identified. State has between 60–500 seats as per Constitution.",
+                    example: "Maharashtra Vidhan Sabha has 288 seats. Uttar Pradesh has 403. Delhi has 70 Assembly seats."
+                },
+                {
+                    name: "ECI Announcement + MCC",
+                    responsible: "Election Commission of India (ECI)",
+                    rules: "MCC, enforced by ECI",
+                    duration: "4–6 weeks before polling",
+                    desc: "ECI announces Assembly election schedule. MCC comes into force immediately. State governments cannot announce new schemes or use government resources for campaigns.",
+                    example: "2023 MP, Rajasthan, Chhattisgarh, Telangana elections announced together. MCC enforced from announcement date."
+                },
+                {
+                    name: "Notification & Nominations",
+                    responsible: "ECI, Returning Officers",
+                    rules: "Section 30, RPA 1951; Article 173",
+                    duration: "1–2 weeks",
+                    desc: "Formal notification issued. Candidates file nominations. Age minimum: 25 years. Security deposit: ₹10,000 (₹5,000 for SC/ST). Must submit affidavit of assets and criminal records.",
+                    example: "2023 Rajasthan elections: Over 2,900 candidates contested 200 Assembly seats."
+                },
+                {
+                    name: "Scrutiny, Withdrawal & Symbols",
+                    responsible: "Returning Officer",
+                    rules: "RPA 1951, Election Symbols Order 1968",
+                    duration: "3–5 days",
+                    desc: "Nominations scrutinized. Final candidate list prepared. State party symbols reserved. Independents choose from free symbols. All candidates must take constitutional oath.",
+                    example: "AAP's broom symbol is reserved for Delhi elections. Regional parties have state-level reserved symbols."
+                },
+                {
+                    name: "Campaign Period",
+                    responsible: "Candidates, parties; ECI Observers",
+                    rules: "MCC; Section 126, RPA 1951",
+                    duration: "2–3 weeks",
+                    desc: "Intensive campaigning at district and constituency level. Star campaigners (up to 40 for national parties) can campaign across the state. All expenditure monitored by Election Expenditure Observers.",
+                    example: "2023 Karnataka elections: Intensive door-to-door campaigns. Over ₹500 crore in election expenditure monitored."
+                },
+                {
+                    name: "Polling Day",
+                    responsible: "ECI, State machinery",
+                    rules: "RPA 1951, ECI Guidelines",
+                    duration: "1 day (or 2 phases)",
+                    desc: "Voting held at designated booths. EVMs used. Voters verify identity. Smaller states vote in 1 phase; large states like UP may have 7 phases. VVPAT confirms vote slip.",
+                    example: "UP 2022 elections: 7 phases over 1 month. Uttarakhand 2022: Single phase. All votes on EVMs."
+                },
+                {
+                    name: "Counting & House Formation",
+                    responsible: "Returning Officers, ECI, Governor",
+                    rules: "Article 174, Constitution; RPA 1951",
+                    duration: "1 day counting; 2 weeks for government",
+                    desc: "Votes counted. Party/alliance with majority (151+ in 300-seat house) forms government. Governor invites majority leader to form government. CM and cabinet sworn in.",
+                    example: "2023 MP: BJP won 163/230 seats. Mohan Yadav sworn in as CM. House constituted within 6 weeks."
+                }
+            ],
+            local: [
+                {
+                    name: "Delimitation of Wards",
+                    responsible: "State Election Commission (SEC)",
+                    rules: "State Municipal/Panchayati Raj Acts; Article 243",
+                    duration: "Pre-election",
+                    desc: "Urban areas divided into wards (Municipality); rural areas into gram panchayat constituencies. Population-based reservation for OBC, SC/ST, and women determined by State government.",
+                    example: "Mumbai has 227 municipal wards. Delhi has 250 MCD wards. Kerala Gram Panchayats have 15–25 ward members each."
+                },
+                {
+                    name: "State Election Commission Announcement",
+                    responsible: "State Election Commission (SEC) — separate from ECI",
+                    rules: "Article 243K, Constitution; State Election Acts",
+                    duration: "4–6 weeks before polling",
+                    desc: "Unlike Lok Sabha/Vidhan Sabha, local body elections are managed by the STATE Election Commission, not ECI. SEC announces schedule, reservation roster, and polling dates.",
+                    example: "Kerala SEC, Maharashtra SEC are independent bodies. They manage elections for municipalities, panchayats, and town councils."
+                },
+                {
+                    name: "Reservation Notification",
+                    responsible: "State Government + SEC",
+                    rules: "Article 243D (Panchayats), 243T (Municipalities)",
+                    duration: "Before nominations open",
+                    desc: "Seats reserved for SC, ST, OBCs, and women (minimum 1/3 for women mandatory). Rotation of reserved seats happens every election cycle to ensure wider representation.",
+                    example: "Kerala Panchayat elections: 50% seats reserved for women. Maharashtra municipalities: 27% OBC reservation (subject to Supreme Court triple test)."
+                },
+                {
+                    name: "Nomination Filing",
+                    responsible: "Returning Officer (appointed by SEC)",
+                    rules: "State Panchayati Raj / Municipal Acts",
+                    duration: "5–7 days",
+                    desc: "Candidates file nominations for their ward/constituency. Age requirement varies by state (usually 21+). Security deposits lower than state/national elections. Local residency may be required.",
+                    example: "Kerala Gram Panchayat candidates pay ₹200–₹500 security deposit. Mumbai BMC candidates pay ₹5,000."
+                },
+                {
+                    name: "Campaign Period",
+                    responsible: "SEC monitors; local police enforce",
+                    rules: "State Election Rules; State MCC equivalent",
+                    duration: "1–2 weeks",
+                    desc: "Campaigns are hyper-local — door-to-door, local meetings, community outreach. Parties and independents campaign on local issues: roads, water, sanitation, drainage. Expenditure limits much lower than state elections.",
+                    example: "Kerala local body elections 2020: Social media campaigns alongside traditional door-to-door. Ward-level issues dominated debate."
+                },
+                {
+                    name: "Polling & Counting",
+                    responsible: "State Election Commission",
+                    rules: "State Municipal/Panchayat Acts",
+                    duration: "1 day polling; 1 day counting",
+                    desc: "Voting at ward-level booths. EVMs used in most states. Higher voter awareness of candidates as they are local figures. Counting done ward-by-ward. Candidates with most votes win.",
+                    example: "Kerala 2020: 5-tier local body elections held simultaneously. 93%+ voter turnout in some gram panchayats."
+                },
+                {
+                    name: "House Formation & President/Chairperson Election",
+                    responsible: "State Government, elected members",
+                    rules: "State Panchayati Raj / Municipal Corporation Acts",
+                    duration: "2–4 weeks post-results",
+                    desc: "Elected ward members meet to choose Panchayat President / Municipal Chairperson / Mayor. In larger cities, the Mayor may be directly elected. Party with majority of members typically controls the body.",
+                    example: "Kerala: Panchayat Presidents elected by ward members within 30 days. Mumbai: Mayor elected by 250 corporators from the party with majority."
+                }
+            ]
+        };
+
+        const voterSteps = {
+            lok: [
+                {
+                    title: "Am I eligible to vote?",
+                    icon: "✅",
+                    text: "To vote in Lok Sabha elections, you must be: (1) A citizen of India, (2) At least 18 years of age on the qualifying date (January 1 of the election year), and (3) Enrolled in the Electoral Roll of your constituency. You cannot vote if you are disqualified under any law or are of unsound mind as declared by a competent court.",
+                    fact: "India has universal adult suffrage since 1950. As of 2024, over 96.8 crore (968 million) citizens were registered as eligible voters.",
+                    rule: "Article 326, Constitution of India; Sections 16–19, RPA 1951"
+                },
+                {
+                    title: "How to register & verify your voter name",
+                    icon: "📝",
+                    text: "Visit voters.eci.gov.in or the Voter Helpline App to check if your name is on the electoral roll. To register, fill Form 6 online on the NVSP portal. You'll need your Aadhaar number (optional but recommended), age proof, and address proof. First-time voters can register from age 17 and vote when they turn 18.",
+                    fact: "You can call the ECI Voter Helpline at 1950 (toll-free) to check your voter registration status or get assistance in your local language.",
+                    rule: "Section 23, RPA 1950; NVSP portal: nvsp.in; Voter Helpline: 1950"
+                },
+                {
+                    title: "What ID to carry on polling day",
+                    icon: "🪪",
+                    text: "Your primary ID is the EPIC card (Elector Photo Identity Card / Voter ID). If you don't have it, ECI accepts 12 alternative IDs: Aadhaar card, MNREGA job card, Passbook with photo, Health Insurance Smart Card, Driving License, PAN card, Smart Card issued by RGI, Indian Passport, Pension document with photo, Service ID cards of Central/State Govt employees, and Official identity documents with photo.",
+                    fact: "Even if your EPIC card has a wrong photo or address, you can still vote as long as your name is on the electoral roll in that constituency.",
+                    rule: "ECI Circular on Photo Identity Documents; RPA 1950"
+                },
+                {
+                    title: "How to find your polling station",
+                    icon: "📍",
+                    text: "Visit voters.eci.gov.in or the Voter Helpline App and click 'Know Your Polling Booth'. Enter your EPIC number or name to find your exact polling station address. The ECI ensures no voter needs to travel more than 2km to their polling station, and each station handles a maximum of 1,200 voters.",
+                    fact: "In 2024, over 10.5 lakh (1.05 million) polling stations were set up across India — in schools, community halls, Anganwadis, and even mobile booths for remote areas.",
+                    rule: "ECI Polling Station Rationalisation Guidelines; voters.eci.gov.in"
+                },
+                {
+                    title: "What happens inside the polling booth",
+                    icon: "🗳",
+                    text: "Step 1: Show your EPIC or alternative ID. Step 2: Your name is verified on the electoral roll. Step 3: Indelible ink is applied to your left index finger (prevents repeat voting). Step 4: You receive a voter slip. Step 5: Enter the voting compartment. Step 6: Press the button next to your chosen candidate on the EVM. Step 7: The VVPAT machine prints a slip showing your candidate's name and symbol for 7 seconds — verify it, then the slip drops into a sealed compartment.",
+                    fact: "EVMs have been used since 1998. In 2024, 1.7 million+ EVMs were deployed. VVPAT (Voter Verifiable Paper Audit Trail) was made mandatory in all constituencies by the Supreme Court in 2013.",
+                    rule: "ECI EVM/VVPAT Guidelines; Supreme Court order in PUCL vs Union of India (2013)"
+                },
+                {
+                    title: "After voting — what comes next?",
+                    icon: "🏛",
+                    text: "After the last polling phase, votes are counted on a designated date. Counting happens at a central location under ECI observers. Results are declared constituency-by-constituency. The party or alliance with 272+ seats (simple majority in 543-seat Lok Sabha) is invited by the President to form the government. The PM and Council of Ministers are sworn in. The new Lok Sabha must be constituted within 6 weeks of results.",
+                    fact: "In 2024, all 543 Lok Sabha results were declared on a single day (June 4). The government formation took about 5 days — the President invited the majority leader, and the PM was sworn in on June 9.",
+                    rule: "Article 74, 75 (PM & Cabinet), Article 85 (Lok Sabha sessions), Constitution of India"
+                }
+            ],
+            vidhan: [
+                {
+                    title: "Am I eligible to vote in Assembly elections?",
+                    icon: "✅",
+                    text: "To vote in Vidhan Sabha (State Legislative Assembly) elections: (1) Indian citizen, (2) Age 18+ on January 1 of the election year, (3) Enrolled in the electoral roll of that specific Assembly constituency in the state. You can only vote in the constituency where you are registered, even if you live elsewhere.",
+                    fact: "India has 28 states and 8 Union Territories. Each state has its own Vidhan Sabha. State elections may happen at different times from General Elections.",
+                    rule: "Article 173, 326, Constitution of India; RPA 1951"
+                },
+                {
+                    title: "Register & verify for Assembly elections",
+                    icon: "📝",
+                    text: "Same process as Lok Sabha: use voters.eci.gov.in or Form 6 on NVSP to register. Your name is on the same electoral roll used for Lok Sabha and Vidhan Sabha. One voter ID card, one registered address. If you moved to a new state, update your voter registration via Form 6 or Form 8A.",
+                    fact: "If you're a student living away from home, you can register either at your home address or your current address. You can vote in only one place.",
+                    rule: "Section 23 RPA 1950; NVSP Portal; Voter Helpline 1950"
+                },
+                {
+                    title: "ID required on Vidhan Sabha polling day",
+                    icon: "🪪",
+                    text: "Same as Lok Sabha — EPIC card (Voter ID) is primary. All 12 ECI-accepted alternative IDs are valid. The key requirement is that YOUR NAME appears on the electoral roll of THAT constituency. Without enrollment, no ID can get you a vote.",
+                    fact: "ECI introduced the concept of 'Absentee Voters' for senior citizens (80+) and persons with disabilities — they can vote via postal ballot or assisted voting at home in some states.",
+                    rule: "ECI Photo ID Guidelines; Section 60 RPA 1951 (postal ballots)"
+                },
+                {
+                    title: "Find your Assembly polling booth",
+                    icon: "📍",
+                    text: "Visit voters.eci.gov.in → Know Your Polling Booth → enter your EPIC or name → find your exact Assembly polling station. The electoral roll specifies your booth. You must vote at THIS booth only — you cannot vote at a different booth even in the same ward.",
+                    fact: "For state elections, new polling stations are often added in high-density areas. Booths in sensitive or conflict-prone areas are monitored by special security forces.",
+                    rule: "ECI Polling Station Rationalisation Guidelines"
+                },
+                {
+                    title: "Inside the Vidhan Sabha polling booth",
+                    icon: "🗳",
+                    text: "Process is identical to Lok Sabha: ID check → name verification on roll → ink on finger → voter slip → vote on EVM → verify VVPAT slip. The EVM ballot unit shows candidate names and party symbols specific to that Assembly constituency. There may be more candidates than in Lok Sabha (higher political competition at local level).",
+                    fact: "State elections often see higher candidate counts per constituency. Himachal Pradesh 2022 had constituencies with 20+ candidates. The EVM can handle up to 64 candidates per unit.",
+                    rule: "ECI EVM Guidelines; Section 61 RPA 1951"
+                },
+                {
+                    title: "After voting in Vidhan Sabha elections",
+                    icon: "🏛",
+                    text: "Votes counted on designated counting day. Party/alliance with majority (half + 1 of total seats) forms the government. Governor invites majority leader to form government. Chief Minister and Council of Ministers sworn in. If no majority, Governor may invite the single largest party. President's Rule (Article 356) is imposed if no government can be formed.",
+                    fact: "Several state elections in 2023–24 resulted in hung assemblies. In such cases, parties negotiate coalitions. The Governor plays a key constitutional role in inviting a party to prove its majority.",
+                    rule: "Article 164, 174, 356, Constitution of India; Anti-Defection Law (Tenth Schedule)"
+                }
+            ],
+            local: [
+                {
+                    title: "Am I eligible for local body elections?",
+                    icon: "✅",
+                    text: "To vote in local body elections (Panchayat / Municipality): (1) Indian citizen, (2) Age 18+ as on the qualifying date set by the State Election Commission, (3) Enrolled in the voter list for that specific ward or gram panchayat area. Note: Local body voter lists may be separate from or the same as the Lok Sabha/Vidhan Sabha electoral roll depending on your state.",
+                    fact: "Local body elections are managed by STATE Election Commissions (SEC), not ECI. Each state has its own rules, reservation policies, and schedules for local elections.",
+                    rule: "Article 243K, 243ZA, Constitution of India; State Panchayati Raj / Municipality Acts"
+                },
+                {
+                    title: "How to register for local body elections",
+                    icon: "📝",
+                    text: "Contact your State Election Commission or local municipal office. Many states use the same electoral roll as Lok Sabha elections. In some states, you need to apply separately. Check your state's SEC website (e.g., Kerala SEC: sec.kerala.gov.in; Maharashtra SEC: sec.maharashtra.gov.in). Voter Helpline varies by state.",
+                    fact: "In Kerala, the same Lok Sabha voter list is used for Panchayat elections. In Maharashtra, separate enrollment may be required for some local bodies.",
+                    rule: "State-specific Panchayati Raj Acts; Article 243D, 243T (reservations)"
+                },
+                {
+                    title: "ID for local body elections",
+                    icon: "🪪",
+                    text: "EPIC card (Voter ID) is primary. Many states accept the same 12 alternative IDs as ECI does for national elections. However, specific ID requirements vary by state. Check with your State Election Commission or local Returning Officer for exact requirements in your state.",
+                    fact: "In some states, local body elections allow additional local ID proof like ration cards or property tax receipts as identity documents.",
+                    rule: "State Election Commission guidelines (varies by state)"
+                },
+                {
+                    title: "Find your local body polling booth",
+                    icon: "📍",
+                    text: "Contact your State Election Commission's website or helpline. Polling booths for local elections are often at the same schools and community halls used for state elections, but assigned by ward. Your ward number is printed on your local voter slip or can be checked with the local municipal/panchayat office.",
+                    fact: "Local body polling booths are closest to home — often within your own village or residential area. In cities, one building may house polling booths for multiple wards.",
+                    rule: "State Panchayati Raj / Municipal Corporation Acts"
+                },
+                {
+                    title: "Voting at local body elections",
+                    icon: "🗳",
+                    text: "Same booth process: ID → name check → ink → EVM vote → VVPAT. You vote for your ward representative (Ward Member, Corporator, Sarpanch). In some states, you also vote for Panchayat President directly. In larger cities, you vote for your Ward Corporator. You may vote for multiple positions on the same day (e.g., Panchayat President + Ward Member).",
+                    fact: "In Kerala 2020, voters cast votes for 5 different tiers of local government simultaneously: District Panchayat, Block Panchayat, Gram Panchayat, Municipality, and Corporation.",
+                    rule: "State-specific local body election rules"
+                },
+                {
+                    title: "After local body elections",
+                    icon: "🏛",
+                    text: "Ward results declared quickly (small constituencies). Elected ward members then meet to elect a President (Panchayat), Chairperson (Municipality), or Mayor (Corporation). In some states/cities, Mayor is directly elected by voters. The elected body then governs local services: water, roads, sanitation, public markets, birth/death certificates for 5 years.",
+                    fact: "Local governments handle funds from Central Finance Commission devolution. The 15th Finance Commission allocated ₹4.36 lakh crore to local bodies for 2021–26. Your local representative controls how this is spent in your area.",
+                    rule: "Article 243G, 243W (powers of local bodies); 73rd & 74th Constitutional Amendments"
+                }
+            ]
+        };
+
+        // ===================== STATE =====================
+        let currentElectionType = 'lok';
+        let currentStep = 0;
+        let apiKey = '';
+        let conversationHistory = [];
+        let isLoading = false;
+
+        const SYSTEM_PROMPT = `You are a helpful, neutral Indian election education assistant for ElectSmart India. Answer questions about the Indian election process — including Lok Sabha, Vidhan Sabha, and local body elections — clearly and simply for general public understanding.
+
+Topics you cover: ECI role and composition, EVM and VVPAT technology, Model Code of Conduct, nomination process and eligibility, voter registration (NVSP/Form 6), polling procedures, vote counting, election petitions, party symbols, election phases and timelines, delimitation, State Election Commission vs ECI, relevant laws including RPA 1951, Constitution Articles 324–329, 83, 85, 170, 174, 243K, 243ZA, and electoral reforms.
+
+Rules:
+- Stay strictly non-partisan. Never express preference for any party, candidate, ideology, or leader.
+- Never discuss specific candidates, parties by name in evaluative ways, or make election predictions.
+- Redirect off-topic questions politely back to elections.
+- Keep answers under 150 words unless detail is genuinely needed.
+- Use simple, clear English accessible to the general public.
+- Always encourage verification with official ECI sources at eci.gov.in or voters.eci.gov.in.`;
+
+        // ===================== TAB SWITCHING =====================
+        function switchTab(tab) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('panel-' + tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ===================== TIMELINE =====================
+        function switchElectionType(type) {
+            currentElectionType = type;
+            document.querySelectorAll('.etab').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderTimeline();
+        }
+
+        function renderTimeline() {
+            const data = timelineData[currentElectionType];
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = data.map((phase, i) => `
+    <div class="tl-node">
+      <div class="tl-dot"></div>
+      <div class="tl-header" onclick="togglePhase(${i})" id="tl-hdr-${i}">
+        <div>
+          <span class="tl-step-num">Phase ${i + 1}</span>
+          <span class="tl-step-name">${phase.name}</span>
+        </div>
+        <span class="tl-arrow">▾</span>
+      </div>
+      <div class="tl-body" id="tl-body-${i}">
+        <p class="tl-desc">${phase.desc}</p>
+        <div class="tl-detail-grid">
+          <div class="tl-detail-item">
+            <div class="tl-detail-label">Responsible Body</div>
+            <div class="tl-detail-val">${phase.responsible}</div>
+          </div>
+          <div class="tl-detail-item">
+            <div class="tl-detail-label">Key Rules / Law</div>
+            <div class="tl-detail-val">${phase.rules}</div>
+          </div>
+          <div class="tl-detail-item">
+            <div class="tl-detail-label">Typical Duration</div>
+            <div class="tl-detail-val">${phase.duration}</div>
+          </div>
+        </div>
+        <div class="tl-example">
+          <strong>Real India Example</strong>
+          ${phase.example}
+        </div>
+      </div>
+    </div>
+  `).join('');
+        }
+
+        function togglePhase(i) {
+            const hdr = document.getElementById('tl-hdr-' + i);
+            const body = document.getElementById('tl-body-' + i);
+            const isOpen = hdr.classList.contains('open');
+            // close all
+            document.querySelectorAll('.tl-header').forEach(h => h.classList.remove('open'));
+            document.querySelectorAll('.tl-body').forEach(b => b.classList.remove('open'));
+            if (!isOpen) { hdr.classList.add('open'); body.classList.add('open'); }
+        }
+
+        // ===================== VOTER GUIDE =====================
+        function renderStep() {
+            const type = document.getElementById('guide-election-type').value;
+            const steps = voterSteps[type];
+            const step = steps[currentStep];
+
+            // Progress pips
+            const pips = document.getElementById('step-pips');
+            pips.innerHTML = steps.map((_, i) =>
+                `<div class="step-pip ${i < currentStep ? 'done' : i === currentStep ? 'active' : ''}"></div>`
+            ).join('');
+
+            // Card
+            document.getElementById('step-card').innerHTML = `
+    <div class="step-badge">${step.icon} Step ${currentStep + 1} of ${steps.length}</div>
+    <h2 class="step-title">${step.title}</h2>
+    <p class="step-text">${step.text}</p>
+    <div class="key-fact">
+      <div class="key-fact-label">📌 Key Fact</div>
+      <div class="key-fact-text">${step.fact}</div>
+    </div>
+    <div class="eci-rule">📋 ${step.rule}</div>
+  `;
+
+            // Nav
+            document.getElementById('btn-back').disabled = currentStep === 0;
+            document.getElementById('btn-next').textContent = currentStep === steps.length - 1 ? '✔ Done' : 'Next →';
+            document.getElementById('step-counter').textContent = `${currentStep + 1} / ${steps.length}`;
+        }
+
+        function changeStep(dir) {
+            const type = document.getElementById('guide-election-type').value;
+            const steps = voterSteps[type];
+            const next = currentStep + dir;
+            if (next < 0 || next > steps.length - 1) return;
+            currentStep = next;
+            renderStep();
+        }
+
+        // ===================== CHATBOT =====================
+        function setApiKey() {
+            const val = document.getElementById('api-key-input').value.trim();
+            if (!val) { alert('Please enter your Gemini API key.'); return; }
+            apiKey = val;
+            document.getElementById('api-status').className = 'api-status connected';
+            document.getElementById('api-status').innerHTML = '<span class="api-dot"></span> Connected';
+            addMessage('bot', "Great, I'm connected! Ask me anything about Indian elections — I'm here to help. 🗳️");
+        }
+
+        function addMessage(role, text) {
+            const msgs = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'msg ' + role;
+            div.innerHTML = `
+    <div class="msg-avatar">${role === 'bot' ? 'E' : 'U'}</div>
+    <div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>
+  `;
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        function showTyping(show) {
+            let ti = document.getElementById('typing-indicator');
+            if (!ti) {
+                ti = document.createElement('div');
+                ti.id = 'typing-indicator';
+                ti.className = 'msg bot';
+                ti.innerHTML = `<div class="msg-avatar">E</div><div class="typing-indicator${show ? ' visible' : ''}"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+                document.getElementById('chat-messages').appendChild(ti);
+            }
+            ti.querySelector('.typing-indicator').className = 'typing-indicator' + (show ? ' visible' : '');
+            if (!show && ti.parentNode) ti.parentNode.removeChild(ti);
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text || isLoading) return;
+            if (!apiKey) { alert('Please enter and connect your Gemini API key first.'); return; }
+
+            input.value = '';
+            autoResize(input);
+            addMessage('user', text);
+            document.getElementById('suggested-qs').style.display = 'none';
+
+            conversationHistory.push({ role: 'user', parts: [{ text }] });
+            if (conversationHistory.length > 20) conversationHistory = conversationHistory.slice(-20);
+
+            isLoading = true;
+            document.getElementById('send-btn').disabled = true;
+            showTyping(true);
+
+            try {
+                const res = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: conversationHistory,
+                            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                            generationConfig: { maxOutputTokens: 1000 }
+                        })
+                    }
+                );
+                const data = await res.json();
+                showTyping(false);
+
+                if (data.error) throw new Error(data.error.message);
+                const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not get a response. Please try again.';
+                conversationHistory.push({ role: 'model', parts: [{ text: reply }] });
+                addMessage('bot', reply);
+            } catch (err) {
+                showTyping(false);
+                addMessage('bot', `⚠️ Error: ${err.message}. Please check your API key and try again.`);
+            }
+
+            isLoading = false;
+            document.getElementById('send-btn').disabled = false;
+        }
+
+        function askSuggested(el) {
+            document.getElementById('chat-input').value = el.textContent;
+            sendMessage();
+        }
+
+        function handleKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+        }
+
+        // ===================== INIT =====================
+        renderTimeline();
+        currentStep = 0;
+        renderStep();
+    </script>
+</body>
+
+</html>
